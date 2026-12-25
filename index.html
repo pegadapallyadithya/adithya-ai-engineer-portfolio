@@ -1,80 +1,362 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pegadapally Adithya — AI Engineer portfolio covering applied machine learning, NLP, computer vision, and Generative AI projects.">
-  <meta name="theme-color" content="#071018">
-  <title>Pegadapally Adithya | AI Engineer Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Adithya Pegadapally — AI/ML Engineer</title>
+<meta name="description" content="Adithya Pegadapally, AI/ML Engineer from Hyderabad. RAG systems, NLP models and ML classifiers — built from scratch, measured honestly." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#EEF2FF; --paper:#FFFFFF; --ink:#1E1B4B; --muted:#475569;
+    --accent:#4F46E5; --accent2:#06B6D4; --line:#C7D2FE; --soft:#E0E7FF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(238,242,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Archivo',sans-serif;font-weight:900;letter-spacing:.5px;font-size:18px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;font-size:14px;font-weight:600}
+  .nav-links a:hover{color:var(--accent)}
+  .pill{background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700}
+  .pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22D3EE;margin-right:8px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 64px;background:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:60px 60px;background-position:center;
+    border-bottom:6px solid var(--ink)}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:40px;align-items:center}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:5px;color:var(--accent);margin-bottom:18px}
+  .kicker::before{content:"● ";color:var(--accent2)}
+  h1{font-family:'Archivo',sans-serif;font-weight:900;line-height:.98;letter-spacing:.5px}
+  h1 .solid{display:block;font-size:clamp(52px,8vw,92px)}
+  h1 .outline{display:block;font-size:clamp(40px,6.4vw,72px);color:transparent;-webkit-text-stroke:2px var(--accent)}
+  .bar{width:210px;height:7px;border-radius:4px;background:var(--accent2);margin:26px 0}
+  .tagline{font-family:'Archivo',sans-serif;font-size:clamp(24px,3.4vw,36px);font-weight:800}
+  .tagline span{color:var(--accent)}
+  .sub{font-family:'JetBrains Mono',monospace;color:var(--muted);margin-top:12px;font-size:15px}
+  .hero-btns{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:700;font-size:15px;border:2px solid var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+  .btn.ghost{background:transparent}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .orbit{width:100%;max-width:380px;margin:0 auto;display:block}
+
+  /* sections */
+  section{padding:84px 0}
+  .sec-label{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  h2{font-family:'Archivo',sans-serif;font-size:clamp(32px,4.6vw,48px);font-weight:900;line-height:1.12;margin-bottom:16px}
+  .lead{color:var(--muted);font-size:17px;max-width:720px}
+
+  /* systems */
+  .systems{background:var(--paper)}
+  .sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+  @media(max-width:860px){.sys-grid{grid-template-columns:1fr}}
+  .card{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(79,70,229,.16)}
+  .card .sys-no{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+  .card h3{font-family:'Archivo',sans-serif;font-size:25px;font-weight:800;margin:10px 0 6px}
+  .tags{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:14px}
+  .card p{color:#334155;font-size:15.5px;flex:1}
+  .metrics{display:flex;gap:28px;margin:22px 0 4px;border-top:1px dashed var(--line);padding-top:18px}
+  .metric b{display:block;font-family:'Archivo',sans-serif;font-size:26px;font-weight:900;color:var(--accent)}
+  .metric span{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .card-links{display:flex;gap:18px;margin-top:18px;font-weight:700;font-size:14.5px}
+  .card-links a{color:var(--accent)}
+  .card-links a:hover{color:var(--ink)}
+
+  /* how I work */
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:44px}
+  @media(max-width:960px){.principles{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.principles{grid-template-columns:1fr}}
+  .principle{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:28px}
+  .principle .no{font-family:'JetBrains Mono',monospace;color:var(--accent2);font-weight:600;font-size:13px;letter-spacing:2px}
+  .principle h3{font-family:'Archivo',sans-serif;font-size:21px;font-weight:800;margin:12px 0 10px;line-height:1.25}
+  .principle p{color:var(--muted);font-size:15px}
+
+  /* who I am */
+  .who{background:var(--paper)}
+  .who-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;margin-top:10px;align-items:start}
+  @media(max-width:860px){.who-grid{grid-template-columns:1fr}}
+  .who p{color:#334155;font-size:16.5px;margin-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600}
+  .chip b{color:var(--accent)}
+  .certs{margin-top:34px;display:grid;gap:12px}
+  .cert{display:flex;align-items:center;gap:14px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px;font-weight:600}
+  .cert .medal{font-size:22px}
+  .cert small{display:block;color:var(--muted);font-weight:500}
+
+  /* toolkit */
+  .tool-list{margin-top:40px;border-top:1.5px solid var(--line)}
+  .tool{display:grid;grid-template-columns:70px 1fr 1.2fr;gap:24px;padding:28px 6px;border-bottom:1.5px solid var(--line);align-items:start}
+  @media(max-width:760px){.tool{grid-template-columns:44px 1fr}.tool p{grid-column:2}}
+  .tool .n{font-family:'Archivo',sans-serif;font-size:30px;font-weight:900;color:transparent;-webkit-text-stroke:1.6px var(--accent)}
+  .tool h3{font-family:'Archivo',sans-serif;font-size:21px;font-weight:800;margin-bottom:8px}
+  .tool .tool-tags{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);font-weight:600}
+  .tool p{color:var(--muted);font-size:15.5px}
+
+  /* CTA */
+  .cta{background:var(--ink);color:#EEF2FF;text-align:center}
+  .cta .sec-label{color:#22D3EE}
+  .cta h2{color:#fff}
+  .cta .lead{color:#C7D2FE;margin:0 auto}
+  .cta-btns{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+  .cta .btn{border-color:#EEF2FF;color:#EEF2FF}
+  .cta .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cta .btn.ghost:hover{background:#EEF2FF;color:var(--ink)}
+  .stats{display:flex;justify-content:center;gap:56px;margin-top:56px;flex-wrap:wrap}
+  .stat b{display:block;font-family:'Archivo',sans-serif;font-size:38px;font-weight:900;color:#22D3EE}
+  .stat span{font-size:13px;color:#C7D2FE;font-weight:600;text-transform:uppercase;letter-spacing:.8px}
+
+  footer{background:var(--ink);color:#A5B4FC;border-top:1px solid #312E81;padding:26px 0;font-size:14px}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a:hover{color:#fff}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#home" aria-label="Adithya home"><span class="brand-mark">A<span>.</span></span><span>ADITHYA <small>/ AI</small></span></a>
-  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
-  <nav id="site-nav" class="nav">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
-  </nav>
-  <a class="top-cta" href="#contact">Let's connect <span>↗</span></a>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#">ADITHYA<span>.</span></a>
+    <div class="nav-links">
+      <a href="#systems">Systems</a>
+      <a href="#how">How I work</a>
+      <a href="#who">Who I am</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="pill" href="#contact"><i></i>Open to work</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">OPEN TO AI/ML ROLES · INDIA</div>
+      <h1><span class="solid">ADITHYA</span><span class="outline">PEGADAPALLY</span></h1>
+      <div class="bar"></div>
+      <div class="tagline">I build AI with <span>honest metrics.</span></div>
+      <div class="sub">&gt; Python · Machine Learning · RAG &amp; LangChain</div>
+      <div class="hero-btns">
+        <a class="btn primary" href="#systems">See the systems ↓</a>
+        <a class="btn ghost" href="https://github.com/pegadapallyadithya" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <svg class="orbit" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="5 7"/>
+      <ellipse cx="200" cy="200" rx="150" ry="56" fill="none" stroke="#1E1B4B" stroke-width="2.4" transform="rotate(-18 200 200)"/>
+      <ellipse cx="200" cy="200" rx="150" ry="56" fill="none" stroke="#1E1B4B" stroke-width="2.4" transform="rotate(42 200 200)"/>
+      <ellipse cx="200" cy="200" rx="150" ry="56" fill="none" stroke="#4F46E5" stroke-width="2.4" transform="rotate(102 200 200)"/>
+      <polygon points="110,132 300,160 208,276" fill="#1E1B4B" opacity="0.92"/>
+      <circle cx="200" cy="200" r="22" fill="#4F46E5"/>
+      <circle cx="200" cy="200" r="9" fill="#EEF2FF"/>
+      <circle cx="110" cy="132" r="11" fill="#1E1B4B"/>
+      <circle cx="300" cy="160" r="11" fill="#1E1B4B"/>
+      <circle cx="208" cy="276" r="11" fill="#06B6D4"/>
+      <circle cx="332" cy="268" r="7" fill="#06B6D4"/>
+      <circle cx="68" cy="252" r="7" fill="#4F46E5"/>
+    </svg>
+  </div>
 </header>
 
-<main>
-<section id="home" class="hero section-wrap">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="pulse"></span> AI ENGINEER · APPLIED MACHINE LEARNING</p>
-    <h1>PEGADAPALLY<br><span>ADITHYA</span></h1>
-    <p class="hero-keywords">AI / ML <b>·</b> Generative AI <b>·</b> RAG <b>·</b> Python</p>
-    <p class="hero-description">Computer Science postgraduate focused on practical AI engineering, machine learning, and Generative AI. I build project-based solutions with Python—from predictive modelling to document-grounded question answering.</p>
-    <div class="hero-actions"><a class="button button-primary" href="#projects"><span class="button-icon">⌘</span> View my projects <span>↘</span></a><a class="button button-ghost" href="#contact">✉ &nbsp; Get in touch</a></div>
-    <div class="hero-location"><span>LOCATION</span><strong>Hyderabad, India</strong><i></i><span>FOCUS</span><strong>AI Engineer opportunities</strong></div>
+<section class="systems" id="systems">
+  <div class="wrap">
+    <div class="sec-label">Systems I built</div>
+    <h2>Built from scratch,<br/>measured honestly.</h2>
+    <p class="lead">No tutorial copies. No template with my name pasted on. Each system below started with a real problem — and I can explain every choice in it.</p>
+
+    <div class="sys-grid">
+      <article class="card">
+        <div class="sys-no">System I · Built from scratch</div>
+        <h3>🛵 Twiggy Genie</h3>
+        <div class="tags">Food commerce · Python API · MCP server · Guardrails · Evals</div>
+        <p>A food-commerce system you can order from by tap or chat — a <strong>Python API plus a remote MCP server with 8 tools</strong>, guardrails on every action, and a Swiggy-style UI. Built and submitted for AccioJob Round 2.</p>
+        <div class="metrics">
+          <div class="metric"><b>40/40</b><span>Eval score</span></div>
+          <div class="metric"><b>8</b><span>MCP tools</span></div>
+          <div class="metric"><b>Live</b><span>Demo online</span></div>
+        </div>
+        <div class="card-links">
+          <a href="https://twiggy-genie-nine-gamma.vercel.app" target="_blank" rel="noopener">▶ Live demo</a>
+          <a href="https://github.com/pegadapallyadithya/twiggy-genie" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="sys-no">System II · Built from scratch</div>
+        <h3>🔍 RAG-Powered Search Engine</h3>
+        <div class="tags">GenAI · Fully local · LangChain · ChromaDB · Ollama / Llama 3 · Streamlit</div>
+        <p>Ask questions about a PDF and get answers grounded in the retrieved content. The whole system runs <strong>on your own machine</strong> — your documents never leave your computer. Built during my Rubixe internship as an internal proof of concept.</p>
+        <div class="metrics">
+          <div class="metric"><b>100%</b><span>Local &amp; private</span></div>
+          <div class="metric"><b>Llama 3</b><span>Via Ollama</span></div>
+          <div class="metric"><b>RAG</b><span>Grounded answers</span></div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/pegadapallyadithya/rag-powered-search-engine" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="sys-no">System III · Built from scratch</div>
+        <h3>❓ Quora Question Pairs</h3>
+        <div class="tags">NLP · Binary classification · Python · Scikit-learn · GridSearchCV</div>
+        <p>An NLP classifier that predicts whether two Quora questions mean the same thing — hashing vectoriser plus a logistic model, grid-search tuned, and tested on data the model never saw.</p>
+        <div class="metrics">
+          <div class="metric"><b>71.5%</b><span>Test accuracy</span></div>
+          <div class="metric"><b>0.77</b><span>ROC-AUC</span></div>
+          <div class="metric"><b>404K</b><span>Question pairs</span></div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/pegadapallyadithya/AI-Client-Project-4-Quora-Question-Pairs" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="sys-no">System IV · Built from scratch</div>
+        <h3>📉 No-Churn Telecom</h3>
+        <div class="tags">Machine learning · Classification · Python · Scikit-learn · SMOTE</div>
+        <p>Telecom churn analysis and prediction: explore churn patterns, tune a classifier, evaluate model performance, and produce customer churn risk scores with a churn flag a retention team can act on.</p>
+        <div class="metrics">
+          <div class="metric"><b>SMOTE</b><span>Imbalance handled</span></div>
+          <div class="metric"><b>Grid</b><span>Search tuned</span></div>
+          <div class="metric"><b>Risk</b><span>Scores + flag</span></div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/pegadapallyadithya/ML-Client-Project-No-Churn-Telecom" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+    </div>
   </div>
-  <div class="hero-visual" aria-label="Decorative laptop and AI network illustration">
-    <div class="visual-glow"></div><div class="visual-wave wave-one"></div><div class="visual-wave wave-two"></div>
-    <div class="laptop-screen"><div class="screen-top"><span></span><span></span><span></span><small>ADITHYA / AI LAB</small></div><div class="screen-content"><small>IDEAS → INTELLIGENCE</small><strong>Build.<br>Explore.<br><em>Learn.</em><br>Create.</strong><div class="screen-line"></div><p>FROM DATA TO DECISIONS</p></div></div>
-    <div class="laptop-base"></div>
-    <div class="visual-chip chip-one">LLMs <span>↗</span></div><div class="visual-chip chip-two">MODEL EVALUATION <span>✓</span></div>
-    <div class="visual-caption">SYSTEMS THINKING · PRACTICAL BUILDING</div>
-  </div>
-  <aside class="hero-focus"><p class="eyebrow">CURRENT INTERESTS</p><div><span>✳</span> Machine Learning</div><div><span>◈</span> Generative AI</div><div><span>⌘</span> RAG & LLM applications</div><div><span>◎</span> NLP & Computer Vision</div><div><span>⌁</span> Python development</div><blockquote>“Turning ideas into intelligent applications.”</blockquote></aside>
 </section>
 
-<section class="quick-facts section-wrap" aria-label="Profile highlights">
-  <article><span class="fact-icon aqua">◇</span><div><strong>M.Tech</strong><small>Computer Science</small><small>GITAM University, Hyderabad</small></div></article>
-  <article><span class="fact-icon lime">▤</span><div><strong>B.Tech</strong><small>Computer Science Engineering</small><small>Malla Reddy Institute</small></div></article>
-  <article><span class="fact-icon yellow">ϟ</span><div><strong>AI Engineer Program</strong><small>DataMites · 10-month program</small><small>Learning and project work</small></div></article>
-  <article><span class="fact-icon aqua">&lt;/&gt;</span><div><strong>Project-driven</strong><small>Build · Evaluate · Improve</small><small>Applied AI and ML</small></div></article>
-</section>
-
-<section id="about" class="about-skills section-wrap">
-  <div class="about-block"><p class="eyebrow">01 / ABOUT ME</p><h2>Curious by nature.<br><span>Practical by design.</span></h2><p>I’m a Computer Science postgraduate with an M.Tech in Computer Science from GITAM University, Hyderabad, and a B.Tech in Computer Science Engineering. My current direction is AI engineering, machine learning, and Generative AI.</p><p>I enjoy taking a problem from data inspection and experimentation to a usable application. My project work includes RAG-based document search, question-pair classification, churn prediction, time-series forecasting, and image classification.</p><a class="inline-link" href="#projects">Explore selected projects <span>↗</span></a></div>
-  <div id="skills" class="skills-block"><p class="eyebrow">02 / TECHNICAL SKILLS</p><h2>Tools for <span>building.</span></h2><div class="skill-tags"><span>Python</span><span>SQL</span><span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>Matplotlib</span><span>Seaborn</span><span>Machine Learning</span><span>NLP</span><span>RAG</span><span>LangChain</span><span>ChromaDB</span><span>Ollama</span><span>Llama 3</span><span>Streamlit</span><span>FastAPI</span><span>SQLAlchemy</span><span>Git</span><span>GitHub</span><span>Jupyter</span><span>TensorFlow / Keras fundamentals</span></div><p class="skill-footnote">Skills reflect coursework and hands-on project exposure; experience depth varies by technology.</p></div>
-</section>
-
-<section id="projects" class="projects-section section-wrap">
-  <div class="section-heading"><div><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects built to<br><span>solve real problems.</span></h2></div><p>Selected AI, ML, NLP, computer vision, and forecasting projects. Open a repository where a verified link is available.</p></div>
-  <div class="project-grid">
-    <article class="project-card featured-project"><div class="project-art art-rag"><div class="mini-doc"><b>PDF</b><i></i><i></i><i class="short"></i><small>DOCUMENT</small></div><div class="art-arrow">→</div><div class="mini-vector"><b>⌘</b><small>VECTOR<br>SEARCH</small></div><div class="art-arrow">→</div><div class="mini-answer"><b>✳</b><small>GROUNDED<br>ANSWER</small></div><div class="art-grid"></div></div><div class="project-body"><p class="project-type">GENERATIVE AI <span> / RAG</span><small>01</small></p><h3>RAG-Powered Search Engine</h3><p>A Streamlit app for asking questions over uploaded PDFs. The workflow extracts and chunks text, creates embeddings, stores them in ChromaDB, retrieves relevant context, and uses a local Llama 3 model through Ollama to generate responses.</p><div style="margin:14px 0;padding:12px;border:1px solid #24404d;border-radius:10px;background:#0a1a26"><p style="margin:0 0 8px"><strong style="color:#8df34d">Metrics</strong><br>Status: Internal POC · local demo, not deployed<br>Pipeline: PDF → chunking → ChromaDB embeddings → retrieval → Llama 3 via Ollama<br>Evaluation: No quantitative retrieval or answer-quality metrics reported yet</p><p style="margin:0"><strong style="color:#42e0d0">Limitations</strong><br>Answer quality depends on PDF quality, chunking, and retrieval relevance. Runs locally with Llama 3 via Ollama rather than as a hosted production service, and has no formal evaluation set yet.</p></div><div class="tags"><span>Python</span><span>Streamlit</span><span>LangChain</span><span>ChromaDB</span><span>Ollama</span></div><a class="project-link" href="https://github.com/pegadapallyadithya/rag-powered-search-engine" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a></div></article>
-    <article class="project-card"><div class="project-art art-quora"><div class="q-bubble">Q1</div><div class="compare-line"></div><div class="q-bubble second">Q2</div><div class="match-mark">≈</div></div><div class="project-body"><p class="project-type">NLP <span> / BINARY CLASSIFICATION</span><small>02</small></p><h3>Quora Question Pairs</h3><p>Predict whether two questions express essentially the same meaning. Includes data-quality checks, EDA, stratified splitting, baseline modelling, hyperparameter tuning, evaluation, and error analysis.</p><div style="margin:14px 0;padding:12px;border:1px solid #24404d;border-radius:10px;background:#0a1a26"><p style="margin:0 0 8px"><strong style="color:#8df34d">Metrics</strong><br>Dataset: 404,290 question pairs · Test: 60,643 pairs<br>Accuracy: 71.5% · F1: 0.61 · ROC-AUC: 0.77</p><p style="margin:0"><strong style="color:#42e0d0">Limitations</strong><br>Duplicate labels can be ambiguous or noisy, and subtle meaning differences can be missed. Performance depends on labelled training data and may not generalize to new domains.</p></div><div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>GridSearchCV</span></div><a class="project-link" href="https://github.com/pegadapallyadithya/AI-Client-Project-4-Quora-Question-Pairs" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a></div></article>
-    <article class="project-card"><div class="project-art art-churn"><div class="signal-ring">◎</div><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><span>CHURN RISK</span></div><div class="project-body"><p class="project-type">MACHINE LEARNING <span> / CLASSIFICATION</span><small>03</small></p><h3>No-Churn Telecom</h3><p>Telecom churn analysis and prediction: explore churn patterns, tune a classifier, evaluate model performance, and create customer churn risk scores and a churn flag.</p><div class="tags"><span>Python</span><span>Scikit-learn</span><span>SMOTE</span><span>GridSearchCV</span></div><a class="project-link" href="https://github.com/pegadapallyadithya/rag-powered-search-engine" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a></div></article>
-    <article class="project-card"><div class="project-art art-docs"><div class="doc-stack"><span>PDF</span><span>DOCX</span><span>CSV</span></div><div class="assistant-orb">✳</div><div class="doc-result">AI<br>CHAT</div></div><div class="project-body"><p class="project-type">GENERATIVE AI <span> / DOCUMENT ASSISTANT</span><small>04</small></p><h3>Enterprise AI Knowledge Assistant</h3><p>Planned document-focused assistant with secure login, file uploads, document Q&A, summaries, chat history, analytics, and an admin panel, using a FastAPI-based backend.</p><div class="tags"><span>FastAPI</span><span>Python</span><span>SQLAlchemy</span><span>RAG concepts</span></div><span class="repo-pending">Project implementation details can be linked when published</span></div></article>
-    <article class="project-card"><div class="project-art art-sign"><div class="hand-card">ISL<span>✋</span></div><div class="class-labels"><i>A</i><i>B</i><i>C</i><i>...</i></div></div><div class="project-body"><p class="project-type">COMPUTER VISION <span> / CLASSIFICATION</span><small>05</small></p><h3>Indian Sign Language Recognition</h3><p>Image classification project with dataset checks, preprocessing, feature extraction, model comparison, hyperparameter tuning, and class-wise evaluation.</p><div class="tags"><span>Python</span><span>HOG</span><span>Scikit-learn</span></div><span class="repo-pending">Notebook completed · repository link to add</span></div></article>
-    <article class="project-card"><div class="project-art art-forecast"><div class="chart-label">TIME SERIES</div><svg viewBox="0 0 300 100" aria-hidden="true"><path d="M8 78 L38 65 L61 70 L85 40 L110 52 L134 28 L157 42 L182 17 L204 33 L229 12 L250 24 L291 5"/></svg><div class="chart-bottom"><span>HISTORICAL DATA</span><span>FORECAST</span></div></div><div class="project-body"><p class="project-type">TIME SERIES <span> / FORECASTING</span><small>06</small></p><h3>Air Temperature Forecasting</h3><p>Time-series workflow exploring historical monthly mean air temperature and forecasting future observations with evaluation of forecast behaviour.</p><div class="tags"><span>Python</span><span>Pandas</span><span>Forecasting</span></div><span class="repo-pending">Notebook completed · repository link to add</span></div></article>
-    <article class="project-card"><div class="project-art art-rain"><div class="rain-cloud">☁</div><div class="rain-drops"><i></i><i></i><i></i><i></i><i></i></div><div class="rain-chart"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="project-body"><p class="project-type">TIME SERIES <span> / FORECASTING</span><small>07</small></p><h3>Rainfall Forecasting</h3><p>Explore historical rainfall, estimate future rainfall, and investigate high-rainfall observations using a structured time-series workflow.</p><div class="tags"><span>Python</span><span>Pandas</span><span>Forecasting</span></div><span class="repo-pending">Notebook completed · repository link to add</span></div></article>
-    <article class="project-card"><div class="project-art art-three"><div class="class-tile tile-a">A</div><div class="class-tile tile-b">B</div><div class="class-tile tile-c">C</div><div class="class-caption">THREE-CLASS IMAGE MODEL</div></div><div class="project-body"><p class="project-type">COMPUTER VISION <span> / MULTICLASS</span><small>08</small></p><h3>Three-Class Image Classification</h3><p>Image-classification workflow using train, validation, and test folders, with image checks, feature preparation, model tuning, and test evaluation.</p><div class="tags"><span>Python</span><span>Image Processing</span><span>Scikit-learn</span></div><span class="repo-pending">Notebook completed · repository link to add</span></div></article>
+<section id="how">
+  <div class="wrap">
+    <div class="sec-label">How I work</div>
+    <h2>Four rules I build by.</h2>
+    <div class="principles">
+      <div class="principle">
+        <div class="no">I / IV</div>
+        <h3>Built, not copied.</h3>
+        <p>I don't rebuild tutorials and call it a project. Every system here started from a blank file — my data pipeline, my model choices, my mistakes, my fixes.</p>
+      </div>
+      <div class="principle">
+        <div class="no">II / IV</div>
+        <h3>Real data. Real numbers.</h3>
+        <p>71.5% accuracy on 60,643 unseen question pairs. 40/40 on my Twiggy Genie evals. If a number is on this page, I measured it myself — and I can defend it in an interview.</p>
+      </div>
+      <div class="principle">
+        <div class="no">III / IV</div>
+        <h3>Local first. Honest always.</h3>
+        <p>My RAG engine runs entirely on your own machine — your PDFs never leave it. And where something is a proof of concept, I say so plainly instead of dressing it up.</p>
+      </div>
+      <div class="principle">
+        <div class="no">IV / IV</div>
+        <h3>Every system here runs.</h3>
+        <p>Not screenshots, not slideware. Code on GitHub, a live Twiggy Genie you can open right now. If I built it, you can run it.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="education" class="background-section section-wrap">
-  <div class="education-block"><p class="eyebrow">04 / EDUCATION</p><h2>The foundation<br><span>behind the work.</span></h2><div class="timeline"><article><small>2025</small><div class="timeline-dot"></div><div><h3>M.Tech — Computer Science</h3><p>GITAM University, Hyderabad</p></div></article><article><small>2023</small><div class="timeline-dot"></div><div><h3>B.Tech — Computer Science Engineering</h3><p>Malla Reddy Institute of Technology and Science</p></div></article></div><div class="program-card"><span class="program-icon">✳</span><div><small>AI ENGINEER PROGRAM</small><h3>DataMites · 10-month program</h3><p>Learning and project work across Python, ML, deep learning, NLP, computer vision, Generative AI, and AI applications.</p></div></div></div>
-  <div class="credentials-block"><p class="eyebrow">05 / LEARNING & CREDENTIALS</p><h2>Learning in <span>practice.</span></h2><div class="credential-list"><article><span class="credential-icon">✓</span><div><h3>ACTE Technology — Data Analytics Course</h3><p>Course completion reported · Excel, SQL, statistics, EDA, Power BI, Tableau</p></div></article><article><span class="credential-icon">↗</span><div><h3>Deloitte Virtual Experience</h3><p>Deloitte Data Analytics Virtual Experience Program</p></div></article><article><span class="credential-icon">⌘</span><div><h3>Skillfied Mentor Internship</h3><p>Python fundamentals and data analytics internship tasks</p></div></article></div><p class="credentials-note">Add certificate images or verification links after confirming they are publicly shareable.</p></div>
+<section class="who" id="who">
+  <div class="wrap">
+    <div class="sec-label">● Hyderabad, India — Who I am</div>
+    <h2>A fresher,<br/>ready to build.</h2>
+    <div class="who-grid">
+      <div>
+        <p>I completed my <strong>M.Tech in Computer Science at GITAM University, Hyderabad (2025), CGPA 8.14</strong>, after a B.Tech in Computer Science Engineering, alongside the <strong>DataMites AI Engineer Program</strong> across Python, machine learning, deep learning, NLP and GenAI.</p>
+        <p>From <strong>April to October 2026</strong> I was an <strong>AI Engineer Intern at Rubixe.com</strong>, building AI/ML proof-of-concept projects — including the RAG document search engine above. Real data, real constraints, and a lot learned about making models people can trust.</p>
+        <div class="chips">
+          <span class="chip">M.Tech CS · <b>2025 · 8.14</b></span>
+          <span class="chip">B.Tech CSE · <b>2023</b></span>
+          <span class="chip">DataMites · <b>AI Engineer</b></span>
+          <span class="chip">Rubixe Intern · <b>Apr–Oct 2026</b></span>
+          <span class="chip">Hyderabad · <b>Remote (India)</b></span>
+        </div>
+      </div>
+      <div class="certs">
+        <div class="cert"><span class="medal">🏅</span><div>NASSCOM FutureSkills Prime<small>AI Engineer — Gold, 89</small></div></div>
+        <div class="cert"><span class="medal">🏅</span><div>IABAC<small>Certified AI Expert</small></div></div>
+        <div class="cert"><span class="medal">🏅</span><div>IABAC<small>Data Science Foundation</small></div></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="contact" class="contact-section"><div class="section-wrap contact-inner"><p class="eyebrow">06 / CONTACT</p><h2>Let's build something<br><span>meaningful.</span></h2><p>Open to entry-level AI Engineer, Machine Learning, and Generative AI opportunities.</p><div class="contact-links"><a href="mailto:pegadapallyadithya@gmail.com"><span>✉</span><small>EMAIL</small><strong>pegadapallyadithya@gmail.com</strong><b>↗</b></a><a href="https://www.linkedin.com/in/pegadapally-adithya-172493252/" target="_blank" rel="noopener noreferrer"><span>in</span><small>LINKEDIN</small><strong>Connect professionally</strong><b>↗</b></a><a href="https://github.com/pegadapallyadithya" target="_blank" rel="noopener noreferrer"><span>⌘</span><small>GITHUB</small><strong>View code & projects</strong><b>↗</b></a><div class="phone-contact"><span>☎</span><small>PHONE</small><strong>Number to be added</strong><b>＋</b></div></div><p class="contact-note">Phone number intentionally omitted until you choose to add it.</p></div></section>
-</main>
-<footer><div class="section-wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">A<span>.</span></span><span>ADITHYA <small>/ AI</small></span></a><span>Built with curiosity, experiments, and code.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
-<script src="script.js"></script>
+<section id="toolkit">
+  <div class="wrap">
+    <div class="sec-label">What I do</div>
+    <h2>My toolkit, earned<br/>by building.</h2>
+    <div class="tool-list">
+      <div class="tool">
+        <div class="n">1</div>
+        <div><h3>RAG &amp; LLM applications</h3><div class="tool-tags">LLMs / RAG · LangChain · ChromaDB · Ollama</div></div>
+        <p>Question-answering over your own documents, grounded in the source — including fully local setups where nothing leaves the machine.</p>
+      </div>
+      <div class="tool">
+        <div class="n">2</div>
+        <div><h3>NLP &amp; text classification</h3><div class="tool-tags">NLP · TF-IDF · Scikit-learn</div></div>
+        <p>Duplicate detection, text features and honest evaluation — tuned with grid search and tested on data the model never saw.</p>
+      </div>
+      <div class="tool">
+        <div class="n">3</div>
+        <div><h3>Classical ML, done properly</h3><div class="tool-tags">Scikit-learn · Python · SMOTE</div></div>
+        <p>Feature engineering, imbalance handling, honest validation — models whose behaviour you can explain, not just admire.</p>
+      </div>
+      <div class="tool">
+        <div class="n">4</div>
+        <div><h3>Data, queried properly</h3><div class="tool-tags">SQL · Pandas · NumPy</div></div>
+        <p>Before any model, the data has to make sense — cleaned, joined, and understood well enough to trust what comes out.</p>
+      </div>
+      <div class="tool">
+        <div class="n">5</div>
+        <div><h3>Shipping small apps</h3><div class="tool-tags">Streamlit · APIs · MCP · Git &amp; GitHub</div></div>
+        <p>A model nobody can try is a rumour. I wrap work in small, usable apps — like Twiggy Genie, live right now — and keep the code where anyone can read it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="sec-label">The next system</div>
+    <h2>Let's build<br/>something real.</h2>
+    <p class="lead">Your team's problem could be the next system I build from scratch. I'm looking for AI Engineer, Generative AI, ML Engineer and Data Scientist roles — Hyderabad or remote across India — and I reply quickly.</p>
+    <div class="cta-btns">
+      <a class="btn primary" href="mailto:pegadapallyadithya@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/pegadapally-adithya-172493252/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/pegadapallyadithya" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>71.5%</b><span>Quora accuracy</span></div>
+      <div class="stat"><b>0.77</b><span>ROC-AUC</span></div>
+      <div class="stat"><b>40/40</b><span>Twiggy evals</span></div>
+      <div class="stat"><b>8.14</b><span>M.Tech CGPA</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><strong style="color:#fff">Adithya Pegadapally</strong> · Hyderabad, India 🇮🇳</div>
+    <div>Local first. Honest always. Every system here runs.</div>
+  </div>
+</footer>
+
 </body>
 </html>
